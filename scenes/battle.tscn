@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://drjwrnlhnklc7"]
+
+[ext_resource type="Texture2D" uid="uid://rq071jcg2hn0" path="res://assets/sprites/Sky.png" id="1_p1qf1"]
+[ext_resource type="Texture2D" uid="uid://dfdfx6jpcwxnk" path="res://assets/sprites/slime_green.png" id="2_a12nh"]
+[ext_resource type="Script" uid="uid://dbx4a43cjd86b" path="res://mob_slime.gd" id="3_lpir7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7sfm4"]
+bg_color = Color(0, 0.5430412, 0.49461734, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i431l"]
+bg_color = Color(0.9734536, 0.38596746, 0.1890037, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.03839716, 0.038397178, 0.0383971, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw4jg"]
+atlas = ExtResource("2_a12nh")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0npn6"]
+atlas = ExtResource("2_a12nh")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhv3b"]
+atlas = ExtResource("2_a12nh")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lcjiy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw4jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0npn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhv3b")
+}],
+"loop": true,
+"name": &"Fight",
+"speed": 5.0
+}]
+
+[node name="Battle" type="Control" unique_id=1582542903]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 128.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1778426917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -73.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_p1qf1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EnemyHP" type="ProgressBar" parent="." unique_id=718568126]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 323.0
+offset_right = 184.0
+offset_bottom = 335.0
+theme_override_styles/background = SubResource("StyleBoxFlat_7sfm4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_i431l")
+max_value = 30.0
+value = 20.0
+show_percentage = false
+
+[node name="MobSlime" type="AnimatedSprite2D" parent="." unique_id=157641078]
+position = Vector2(122.00001, 365.00003)
+scale = Vector2(8.582643, 8.641369)
+sprite_frames = SubResource("SpriteFrames_lcjiy")
+animation = &"Fight"
+frame_progress = 0.26564094
+script = ExtResource("3_lpir7")

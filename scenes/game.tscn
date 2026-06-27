@@ -413,14 +413,14 @@ D or -> for Right"
 
 [node name="Mob" type="Node" parent="." unique_id=1621852772]
 
+[node name="Slime" parent="Mob" unique_id=1222196959 groups=["player"] instance=ExtResource("6_p57ef")]
+position = Vector2(196, 33)
+
 [node name="Slime4" parent="Mob" unique_id=1953486645 instance=ExtResource("6_p57ef")]
 position = Vector2(631, -63)
 
 [node name="Slime2" parent="Mob" unique_id=1577535798 instance=ExtResource("6_p57ef")]
 position = Vector2(371, 33)
-
-[node name="Slime" parent="Mob" unique_id=1222196959 instance=ExtResource("6_p57ef")]
-position = Vector2(194, 32)
 
 [node name="Slime3" parent="Mob" unique_id=270807633 instance=ExtResource("6_p57ef")]
 position = Vector2(542, -64)
